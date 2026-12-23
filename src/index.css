@@ -1,0 +1,334 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-handwritten: "Caveat", "Bradley Hand", "Segoe Script", cursive;
+
+  --color-linen: #FBF8F3;
+  --color-sand: #F6F1EA;
+  --color-border-warm: #EDE6DC;
+  --color-terracotta: #B85D43;
+  --color-terracotta-hover: #9E4D36;
+  --color-ink: #1F1B18;
+  --color-ink-muted: #6E655E;
+  --color-sage: #2E9E6E;
+}
+
+@layer base {
+  html {
+    background-color: #FBF8F3;
+    color: #1F1B18;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: #FBF8F3;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-serif {
+    font-family: var(--font-serif);
+  }
+}
+
+.font-handwritten {
+  font-family: var(--font-handwritten);
+}
+
+.card-soft {
+  background: #FFFFFF;
+  border: 1px solid #EDE6DC;
+  box-shadow:
+    0 2px 10px -4px rgba(31, 27, 24, 0.05),
+    0 1px 3px rgba(31, 27, 24, 0.03);
+}
+
+.card-hero {
+  background: #FFFFFF;
+  border: 1px solid #EDE6DC;
+  box-shadow:
+    0 8px 24px -12px rgba(31, 27, 24, 0.07),
+    0 2px 6px -2px rgba(31, 27, 24, 0.03);
+}
+
+.card-quote {
+  background: #F6F1EA;
+  border: 1px solid #EDE6DC;
+  box-shadow: 0 2px 10px -6px rgba(31, 27, 24, 0.05);
+}
+
+.polaroid-card {
+  background: #FFFFFF;
+  border: 1px solid #EDE6DC;
+  box-shadow:
+    0 10px 26px -14px rgba(31, 27, 24, 0.14),
+    0 2px 8px -3px rgba(31, 27, 24, 0.06);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.25s ease;
+}
+
+.polaroid-card:hover {
+  transform: rotate(0deg) translateY(-4px);
+  border-color: #DED3C4;
+  box-shadow:
+    0 18px 34px -16px rgba(31, 27, 24, 0.18),
+    0 4px 12px -4px rgba(31, 27, 24, 0.08);
+}
+
+.polaroid-tape {
+  background: rgba(246, 241, 234, 0.85);
+  border: 1px solid rgba(222, 211, 196, 0.85);
+  box-shadow: 0 1px 4px -2px rgba(31, 27, 24, 0.12);
+}
+
+.envelope-card {
+  background: #FFFFFF;
+  border: 1px solid #EDE6DC;
+  box-shadow:
+    0 6px 20px -12px rgba(31, 27, 24, 0.08),
+    0 1px 4px rgba(31, 27, 24, 0.03);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.envelope-card:hover {
+  transform: translateY(-3px);
+  border-color: #D9C9B8;
+  box-shadow:
+    0 14px 30px -14px rgba(31, 27, 24, 0.12),
+    0 3px 8px -3px rgba(31, 27, 24, 0.05);
+}
+
+.envelope-flap {
+  clip-path: polygon(0 0, 50% 62%, 100% 0);
+  background: #F6F1EA;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: top center;
+}
+
+.envelope-card:hover .envelope-flap {
+  transform: rotateX(16deg);
+}
+
+.wax-seal {
+  background: #B85D43;
+  box-shadow:
+    0 4px 10px -3px rgba(31, 27, 24, 0.28),
+    inset 0 1px 2px rgba(255, 255, 255, 0.22),
+    inset 0 -2px 3px rgba(100, 42, 26, 0.3);
+}
+
+.letter-paper {
+  background-color: #FFFEFC;
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 35px,
+      rgba(110, 101, 94, 0.1) 36px
+    );
+  border: 1px solid #EDE6DC;
+  box-shadow:
+    0 24px 54px -22px rgba(31, 27, 24, 0.25),
+    0 4px 14px -6px rgba(31, 27, 24, 0.08);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.main-safe-bottom {
+  padding-bottom: calc(6.25rem + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 768px) {
+  .main-safe-bottom {
+    padding-bottom: 3.5rem;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gentlePulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow:
+      0 8px 20px -8px rgba(184, 93, 67, 0.38),
+      0 0 0 0 rgba(184, 93, 67, 0.2);
+  }
+  50% {
+    transform: scale(1.015);
+    box-shadow:
+      0 12px 24px -8px rgba(184, 93, 67, 0.44),
+      0 0 0 8px rgba(184, 93, 67, 0);
+  }
+}
+
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.12); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.08); }
+  56% { transform: scale(1); }
+}
+
+@keyframes floatUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.55) rotate(0deg);
+  }
+  12% {
+    opacity: 0.95;
+  }
+  65% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift-x, 24px), -82vh, 0) scale(var(--end-scale, 1.15)) rotate(var(--spin, 14deg));
+  }
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes backdropFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes jarWiggle {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-4deg); }
+  45% { transform: rotate(4deg); }
+  70% { transform: rotate(-2.5deg); }
+  88% { transform: rotate(1.5deg); }
+}
+
+@keyframes notePopOut {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.92) rotate(-1.5deg);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.01) rotate(0.4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes confettiFall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0) rotate(0deg);
+  }
+  15% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift-x, 20px), 150px, 0) rotate(var(--spin, 180deg));
+  }
+}
+
+.animate-jar-wiggle {
+  animation: jarWiggle 0.55s ease-in-out;
+}
+
+.animate-note-pop {
+  animation: notePopOut 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-confetti {
+  animation: confettiFall var(--duration, 1.8s) cubic-bezier(0.18, 0.65, 0.32, 1) forwards;
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hug-glow {
+  animation: gentlePulse 3s ease-in-out infinite;
+}
+
+.animate-heartbeat {
+  animation: heartBeat 2.6s ease-in-out infinite;
+}
+
+.animate-float-heart {
+  animation: floatUp var(--duration, 2.8s) cubic-bezier(0.18, 0.65, 0.32, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-toast-in {
+  animation: toastSlideIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-modal-in {
+  animation: modalFadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-backdrop-in {
+  animation: backdropFadeIn 0.22s ease forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-hug-glow,
+  .animate-heartbeat,
+  .animate-float-heart,
+  .animate-toast-in,
+  .animate-modal-in,
+  .animate-backdrop-in,
+  .animate-jar-wiggle,
+  .animate-note-pop,
+  .animate-confetti {
+    animation: none !important;
+  }
+}

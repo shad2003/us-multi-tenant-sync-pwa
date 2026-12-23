@@ -1,0 +1,22 @@
+# Dependencies
+node_modules
+
+# Build output
+dist
+dist-ssr
+
+# Environment variables & secrets
+.env
+.env.local
+.env.*.local
+*.local
+
+# Firebase / Google Cloud service account JSON files
+*service-account*.json
+*serviceAccount*.json
+*firebase-adminsdk*.json
+credentials*.json
+
+# OS / Editor files
+.DS_Store
+Thumbs.db

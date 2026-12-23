@@ -1,0 +1,84 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isCoupleMember(coupleId) {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/couples/$(coupleId))
+        && request.auth.uid in get(/databases/$(database)/documents/couples/$(coupleId)).data.memberIds;
+    }
+
+    function isJoiningCouple() {
+      return isSignedIn()
+        && resource.data.memberIds.size() == 1
+        && request.resource.data.memberIds.size() == 2
+        && request.resource.data.memberIds.hasAll(resource.data.memberIds)
+        && request.auth.uid in request.resource.data.memberIds
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['memberIds']);
+    }
+
+    // Per-user profiles (name, email, avatarUrl, coupleId, fcmTokens)
+    match /users/{userId} {
+      allow read: if isSignedIn() && (
+        request.auth.uid == userId ||
+        (
+          resource != null &&
+          resource.data.coupleId != null &&
+          isCoupleMember(resource.data.coupleId)
+        )
+      );
+      allow create, update, delete: if isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Exact-lookup invite code index (prevents listing/enumerating couple spaces)
+    match /inviteCodes/{code} {
+      allow get: if isSignedIn();
+      allow list: if false;
+      allow create: if isSignedIn()
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.coupleId is string
+        && code.size() == 6
+        && !exists(/databases/$(database)/documents/inviteCodes/$(code));
+      allow update: if false;
+      allow delete: if isSignedIn() && resource.data.ownerUid == request.auth.uid;
+    }
+
+    // Couple spaces — strictly scoped to paired members (max 2)
+    match /couples/{coupleId} {
+      allow create: if isSignedIn()
+        && request.resource.data.memberIds is list
+        && request.resource.data.memberIds == [request.auth.uid];
+
+      allow read: if isSignedIn()
+        && request.auth.uid in resource.data.memberIds;
+
+      allow update: if isSignedIn() && (
+        request.auth.uid in resource.data.memberIds ||
+        isJoiningCouple()
+      );
+
+      allow delete: if isSignedIn()
+        && request.auth.uid in resource.data.memberIds;
+
+      // All nested couple data (moods, memories, letters, importantDates,
+      // jarNotes, bucketList, songs, reasons, state/*)
+      match /{subcollection=**} {
+        allow read, write: if isCoupleMember(coupleId);
+      }
+    }
+
+    // Server-only password reset OTP hashes (accessed only via firebase-admin)
+    match /passwordResets/{email} {
+      allow read, write: if false;
+    }
+
+    // Default deny everything else (including any legacy appData/* paths)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
